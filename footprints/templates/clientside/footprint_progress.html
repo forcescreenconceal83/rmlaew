@@ -1,0 +1,104 @@
+<!-- 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh -->
+<script type="text/template" id="progress-sidebar-template">
+    <% if (is_moderator) { %>
+        <a href="#" class="pull-right integrity-flag"
+            data-toggle="modal" data-target="#integrity-modal">
+        <% if (footprint.verified) { %>
+                <span class="glyphicon glyphicon-certificate" aria-hidden="true"></span> Verified
+        <% } else if (footprint.flags.length > 0) { %>
+                <span class="flagged">Flagged <span class="glyphicon glyphicon-bookmark" aria-hidden="true"></span></span>
+        <% } else { %>
+                <span class="glyphicon glyphicon-bookmark" aria-hidden="true"></span> Ready to verify
+        <% } %>
+        </a>
+        <div class="clearfix"></div>
+        <div class="modal" id="integrity-modal" tabindex="-1" role="dialog">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                        <h4 class="modal-title">Data Integrity</h4>
+                    </div>
+                    <div class="modal-body">
+                        <div class="well">
+                        <p>
+                        <% if (footprint.verified) { %>
+                            Data experts have verified this record's information is accurate <% if (footprint.verified_modified_at) { %>as of <%= footprint.verified_modified_at %> <% } %>.
+                        <% } else if (footprint.flags.length > 0) { %>
+                            This footprint's data has some issues, and has not been verified.
+                        <% } else { %>
+                            This footprint's data appears accurate, but needs to be verified.
+                        <% } %>
+                        </p>
+                        <% if (footprint.flags.length > 0) { %>
+                            <div>Issues</div>
+                            <ul>
+                            <% for (var i=0; i < footprint.flags.length; i++) { %>
+                                <li><%= footprint.flags[i][1] %></li>
+                            <% } %>
+                            </ul>
+                        <% } %>
+                        </div>
+
+                        <form action="/footprint/verify/<%=footprint.id%>/" method="post">{% csrf_token %}
+                            <div class="radio">
+                            <label>
+                                <input type="radio" name="verified" value="1" <% if (footprint.verified) { %>checked<% } %>>
+                                    <strong>Verify</strong> confirm this record's data is accurate
+                            </label>
+                            </div>
+                            <div class="radio">
+                            <label>
+                                <input type="radio" name="verified" value="0" <% if (!footprint.verified) { %>checked<% } %>>
+                                    <strong>Unverify</strong> mark this record's data for review
+                            </label>
+                            </div>
+                            <div class="pull-right">
+                                <button type="button" class="btn btn-default btn-cancel" data-dismiss="modal">Cancel</button>
+                                <button type="submit" class="btn btn-primary btn-confirm">Save</button>
+                            </div>
+                            <div class="clearfix"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <% } else if (footprint.verified) { %>
+        <a href="#" class="pull-right integrity-flag"
+            data-toggle="modal" data-target="#integrity-modal">
+                <span class="glyphicon glyphicon-certificate" aria-hidden="true"></span> Verified
+        </a>
+        <div class="clearfix"></div>
+        <div class="modal" id="integrity-modal" tabindex="-1" role="dialog">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                        <h4 class="modal-title">Data Integrity</h4>
+                    </div>
+                    <div class="modal-body">
+                        <div class="well">
+                        <p>
+                            Data experts have verified this record's information is accurate <% if (footprint.verified_modified_at) { %>as of <%= footprint.verified_modified_at %> <% } %>.
+                        </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+    <% } %>
+
+    <h4>Record Checklist</h4>
+    <div>
+        <div class="progress pull-left">
+            <div class="progress-bar" role="progressbar"
+                aria-valuenow="<%=footprint.percent_complete%>" aria-valuemin="0"
+                aria-valuemax="100" style="width: <%=footprint.percent_complete%>%;">
+            </div>
+        </div>
+        <div class="progress-report pull-right"><%=footprint.percent_complete%>% complete</div>
+    </div>
+    <div class="clearfix"></div>
+</script>

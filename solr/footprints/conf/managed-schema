@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Solr managed schema - automatically generated - DO NOT EDIT -->
+<schema name="default" version="1.5">
+  <uniqueKey>id</uniqueKey>
+  <fieldType name="binary" class="solr.BinaryField"/>
+  <fieldType name="boolean" class="solr.BoolField" omitNorms="true" sortMissingLast="true"/>
+  <fieldType name="booleans" class="solr.BoolField" sortMissingLast="true" multiValued="true"/>
+  <fieldType name="date" class="solr.TrieDateField" omitNorms="true" positionIncrementGap="0" precisionStep="0"/>
+  <fieldType name="double" class="solr.TrieDoubleField" omitNorms="true" positionIncrementGap="0" sortMissingLast="true" precisionStep="0"/>
+  <fieldType name="edge_ngram" class="solr.TextField" positionIncrementGap="1">
+    <analyzer type="index">
+      <tokenizer class="solr.WhitespaceTokenizerFactory"/>
+      <filter class="solr.LowerCaseFilterFactory"/>
+      <filter class="solr.WordDelimiterFilterFactory" catenateNumbers="0" generateNumberParts="1" splitOnCaseChange="1" generateWordParts="1" catenateAll="0" catenateWords="0"/>
+      <filter class="solr.EdgeNGramFilterFactory" maxGramSize="15" minGramSize="2"/>
+    </analyzer>
+    <analyzer type="query">
+      <tokenizer class="solr.WhitespaceTokenizerFactory"/>
+      <filter class="solr.LowerCaseFilterFactory"/>
+      <filter class="solr.WordDelimiterFilterFactory" catenateNumbers="0" generateNumberParts="1" splitOnCaseChange="1" generateWordParts="1" catenateAll="0" catenateWords="0"/>
+    </analyzer>
+  </fieldType>
+  <fieldType name="float" class="solr.TrieFloatField" omitNorms="true" positionIncrementGap="0" sortMissingLast="true" precisionStep="0"/>
+  <fieldType name="geohash" class="solr.GeoHashField"/>
+  <fieldType name="int" class="solr.TrieIntField" omitNorms="true" positionIncrementGap="0" sortMissingLast="true" precisionStep="0"/>
+  <fieldType name="location" class="solr.LatLonType" subFieldSuffix="_coordinate"/>
+  <fieldType name="long" class="solr.TrieLongField" omitNorms="true" positionIncrementGap="0" sortMissingLast="true" precisionStep="0"/>
+  <fieldType name="ngram" class="solr.TextField">
+    <analyzer type="index">
+      <tokenizer class="solr.KeywordTokenizerFactory"/>
+      <filter class="solr.LowerCaseFilterFactory"/>
+      <filter class="solr.NGramFilterFactory" maxGramSize="15" minGramSize="3"/>
+    </analyzer>
+    <analyzer type="query">
+      <tokenizer class="solr.KeywordTokenizerFactory"/>
+      <filter class="solr.LowerCaseFilterFactory"/>
+    </analyzer>
+  </fieldType>
+  <fieldType name="pdate" class="solr.DatePointField" docValues="true"/>
+  <fieldType name="pdates" class="solr.DatePointField" docValues="true" multiValued="true"/>
+  <fieldType name="pdouble" class="solr.DoublePointField" docValues="true"/>
+  <fieldType name="pdoubles" class="solr.DoublePointField" docValues="true" multiValued="true"/>
+  <fieldType name="pfloat" class="solr.FloatPointField" docValues="true"/>
+  <fieldType name="pfloats" class="solr.FloatPointField" docValues="true" multiValued="true"/>
+  <fieldType name="pint" class="solr.IntPointField" docValues="true"/>
+  <fieldType name="pints" class="solr.IntPointField" docValues="true" multiValued="true"/>
+  <fieldType name="plong" class="solr.LongPointField" docValues="true"/>
+  <fieldType name="plongs" class="solr.LongPointField" docValues="true" multiValued="true"/>
+  <fieldType name="point" class="solr.PointType" subFieldSuffix="_d" dimension="2"/>
+  <fieldType name="string" class="solr.StrField" omitNorms="true" sortMissingLast="true"/>
+  <fieldType name="tdate" class="solr.TrieDateField" omitNorms="true" positionIncrementGap="0" precisionStep="6"/>
+  <fieldType name="tdouble" class="solr.TrieDoubleField" omitNorms="true" positionIncrementGap="0" precisionStep="8"/>
+  <fieldType name="text_en" class="solr.TextField" positionIncrementGap="100">
+    <analyzer type="index">
+      <tokenizer class="solr.KeywordTokenizerFactory"/>
+      <filter class="solr.LowerCaseFilterFactory"/>
+      <filter class="solr.TrimFilterFactory"/>
+    </analyzer>
+    <analyzer type="query">
+      <tokenizer class="solr.StandardTokenizerFactory"/>
+      <filter class="solr.SynonymFilterFactory" expand="true" ignoreCase="true" synonyms="synonyms.txt"/>
+      <filter class="solr.StopFilterFactory" words="lang/stopwords_en.txt" ignoreCase="true"/>
+      <filter class="solr.LowerCaseFilterFactory"/>
+      <filter class="solr.EnglishPossessiveFilterFactory"/>
+      <filter class="solr.KeywordMarkerFilterFactory" protected="protwords.txt"/>
+      <filter class="solr.PorterStemFilterFactory"/>
+    </analyzer>
+  </fieldType>
+  <fieldType name="text_general" class="solr.TextField" positionIncrementGap="100">
+    <analyzer type="index">
+      <tokenizer class="solr.StandardTokenizerFactory"/>
+      <filter class="solr.StopFilterFactory" words="stopwords.txt" ignoreCase="true"/>
+      <filter class="solr.LowerCaseFilterFactory"/>
+    </analyzer>
+    <analyzer type="query">
+      <tokenizer class="solr.StandardTokenizerFactory"/>
+      <filter class="solr.StopFilterFactory" words="stopwords.txt" ignoreCase="true"/>
+      <filter class="solr.SynonymFilterFactory" expand="true" ignoreCase="true" synonyms="synonyms.txt"/>
+      <filter class="solr.LowerCaseFilterFactory"/>
+    </analyzer>
+  </fieldType>
+  <fieldType name="text_ws" class="solr.TextField" positionIncrementGap="100">
+    <analyzer>
+      <tokenizer class="solr.WhitespaceTokenizerFactory"/>
+    </analyzer>
+  </fieldType>
+  <fieldType name="tfloat" class="solr.TrieFloatField" omitNorms="true" positionIncrementGap="0" precisionStep="8"/>
+  <fieldType name="tint" class="solr.TrieIntField" omitNorms="true" positionIncrementGap="0" precisionStep="8"/>
+  <fieldType name="tlong" class="solr.TrieLongField" omitNorms="true" positionIncrementGap="0" precisionStep="8"/>
+  <field name="_version_" type="long" indexed="true" stored="true"/>
+  <field name="actor" type="text_en" multiValued="true" indexed="true" stored="true"/>
+  <field name="actor_exact" type="string" multiValued="true" indexed="true" stored="true"/>
+  <field name="actor_title" type="text_en" multiValued="true" indexed="true" stored="true"/>
+  <field name="actor_title_exact" type="string" multiValued="true" indexed="true" stored="true"/>
+  <field name="added" type="date" multiValued="false" indexed="true" stored="true"/>
+  <field name="book_copy_id" type="text_en" multiValued="false" indexed="true" stored="true"/>
+  <field name="book_copy_identifier" type="text_en" multiValued="false" indexed="true" stored="true"/>
+  <field name="censored" type="boolean" multiValued="false" indexed="true" stored="true"/>
+  <field name="creator" type="text_en" multiValued="false" indexed="true" stored="true"/>
+  <field name="complete" type="long" multiValued="false" indexed="true" stored="true"/>
+  <field name="django_ct" type="string" multiValued="false" indexed="true" stored="true"/>
+  <field name="django_id" type="string" multiValued="false" indexed="true" stored="true"/>
+  <field name="expurgated" type="boolean" multiValued="false" indexed="true" stored="true"/>
+  <field name="fdate" type="date" multiValued="false" indexed="true" stored="true"/>
+  <field name="flocation" type="text_en" multiValued="false" indexed="true" stored="true"/>
+  <field name="footprint_end_date" type="date" multiValued="false" indexed="true" stored="true"/>
+  <field name="footprint_location" type="text_en" multiValued="true" indexed="true" stored="true"/>
+  <field name="footprint_location_exact" type="text_en" multiValued="true" indexed="true" stored="true"/>
+  <field name="footprint_location_title" type="text_en" multiValued="true" indexed="true" stored="true"/>
+  <field name="footprint_location_title_exact" type="string" multiValued="true" indexed="true" stored="true"/>
+  <field name="footprint_year" type="text_en" indexed="true" stored="true" multiValued="false" />
+  <field name="footprint_year_exact" type="string" indexed="true" stored="true" multiValued="false" />
+  <field name="footprint_start_date" type="date" multiValued="false" indexed="true" stored="true"/>
+  <field name="ftitle" type="text_en" multiValued="false" indexed="true" stored="true"/>
+  <field name="has_image" type="boolean" multiValued="false" indexed="true" stored="true"/>
+  <field name="is_terminal" type="boolean" multiValued="false" indexed="true" stored="true"/>
+  <field name="id" type="string" multiValued="false" indexed="true" required="true" stored="true"/>
+  <field name="imprint_id" type="text_en" multiValued="false" indexed="true" stored="true"/>
+  <field name="imprint_location" type="text_en" multiValued="true" indexed="true" stored="true"/>
+  <field name="imprint_location_exact" type="text_en" multiValued="true" indexed="true" stored="true"/>
+  <field name="imprint_location_title" type="text_en" multiValued="true" indexed="true" stored="true"/>
+  <field name="imprint_location_title_exact" type="string" multiValued="true" indexed="true" stored="true"/>
+  <field name="name" type="ngram" multiValued="false" indexed="true" stored="true"/>
+  <field name="object_id" type="text_en" multiValued="false" indexed="true" stored="true"/>
+  <field name="object_type" type="text_en" multiValued="false" indexed="true" stored="true"/>
+  <field name="owners" type="text_en" multiValued="false" indexed="true" stored="true"/>
+  <field name="pub_year" type="text_en" indexed="true" stored="true" multiValued="false" />
+  <field name="pub_year_exact" type="string" indexed="true" stored="true" multiValued="false" />
+  <field name="pub_end_date" type="date" multiValued="false" indexed="true" stored="true"/>
+  <field name="pub_start_date" type="date" multiValued="false" indexed="true" stored="true"/>
+  <field name="sort_by" type="text_en" multiValued="false" indexed="true" stored="true"/>
+  <field name="text" type="ngram" multiValued="false" indexed="true" stored="true"/>
+  <field name="title" type="ngram" multiValued="false" indexed="true" stored="true"/>
+  <field name="work_id" type="text_en" multiValued="false" indexed="true" stored="true"/>
+  <field name="wtitle" type="text_en" multiValued="false" indexed="true" stored="true"/>
+  <dynamicField name="*_coordinate" type="tdouble" indexed="true" stored="false"/>
+  <dynamicField name="*_dt" type="date" indexed="true" stored="true"/>
+  <dynamicField name="*_i" type="int" indexed="true" stored="true"/>
+  <dynamicField name="*_s" type="string" indexed="true" stored="true"/>
+  <dynamicField name="*_l" type="long" indexed="true" stored="true"/>
+  <dynamicField name="*_t" type="text_en" indexed="true" stored="true"/>
+  <dynamicField name="*_b" type="boolean" indexed="true" stored="true"/>
+  <dynamicField name="*_f" type="float" indexed="true" stored="true"/>
+  <dynamicField name="*_d" type="double" indexed="true" stored="true"/>
+  <dynamicField name="*_p" type="location" indexed="true" stored="true"/>
+</schema>

@@ -1,0 +1,6 @@
+{% autoescape off %}
+{{object.name}}
+{% if object.notes %}
+    {{object.notes}}
+{% endif %}
+{% endautoescape %}

@@ -1,0 +1,268 @@
+<!-- 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh -->
+{% load waffle_tags %}
+
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <title>Footprints: {% block title %}{% endblock %}{{ flatpage.title }}</title>
+
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="{% spaceless %}{% block description %}{% endblock %}{% endspaceless %}">
+        <meta name="author" content="Columbia University Center for Teaching and Learning">
+        {% block seosettings %}
+        <meta name="robots" content="noindex">
+        {% endblock %}
+
+        <!-- Bootstrap CSS: -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/css/bootstrap.min.css" integrity="sha384-HSMxcRTRxnN+Bdg0JdbxYKrThecOKuH5zCYotlSAcp1+c8xmyTe9GYg1l9a69psu" crossorigin="anonymous">
+
+            <!-- Application CSS: -->
+            <link href="{{STATIC_URL}}css/main.css" rel="stylesheet">
+            {% block css %}{% endblock %}
+        <link rel="shortcut icon" href="{{STATIC_URL}}img/favicon.ico" type="image/x-icon" />
+        <link rel="canonical" href="{{request.build_absolute_uri}}">
+
+        {% include "ctlsettings/sentry_js.html" %}
+
+        <script
+            src="https://code.jquery.com/jquery-1.12.4.min.js"
+            integrity="sha256-ZosEbRLbNQzLpnKIkEdrPv7lOy9C27hHQ+Xp8a4MxAQ="
+            crossorigin="anonymous"></script>
+
+        <!-- Fallback if CDN fails -->
+        <script>
+            if (!window.jQuery) {
+                document.write(
+                    '<script src="{{STATIC_URL}}jquery/js/jquery-1.12.4.min.js" ' +
+                        'crossorigin="anonymous"><\/script>'
+                );
+            }
+        </script>
+        <script src="{{STATIC_URL}}tinymce/tinymce.min.js"
+                crossorigin="anonymous"></script>
+
+        <script src="{{STATIC_URL}}js/app/csrf-protection.js"
+                crossorigin="anonymous"></script>
+        <link href="//fonts.googleapis.com/css?family=Asap:400,700,400italic" rel="stylesheet" type="text/css">
+        <link href='//fonts.googleapis.com/css?family=Arvo:400,700' rel='stylesheet' type='text/css'>
+
+        <!-- Favicons -->
+        <link rel="apple-touch-icon" href="{{STATIC_URL}}img/apple-touch-icon.jpg">
+        <link rel="shortcut icon" href="{{STATIC_URL}}img/favicon.ico">
+        <link rel="icon" href="{{STATIC_URL}}img/favicon.ico">
+        <link rel="icon" type="image/png" href="{{STATIC_URL}}img/favicon.png">
+
+        <!-- Open Graph metadata -->
+        {% block opengraph %}{% endblock %}
+
+         <!-- Twitter card metadata -->
+        {% block twittercard %}{% endblock %}
+
+        {% block client_templates %}
+        {% endblock %}
+
+        {% block extrahead %}{% endblock %}
+        {% block feeds %}{% endblock %}
+        <link rel="stylesheet" href="https://search.sites.columbia.edu/cu-privacy-notice/cu-privacy-notice.css" />
+        <script src="https://search.sites.columbia.edu/cu-privacy-notice/cu-privacy-notice.js"></script>
+        {% if GA_CODE %}
+        <!-- Google tag (gtag.js) -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id={{GA_CODE}}"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+
+            gtag('config', '{{GA_CODE}}', { 'anonymize_ip': true });
+        </script>
+        {% endif %}
+    </head>
+
+    <body class="{% block bodyclass %}{% endblock %}" id="{% block bodyid %}{% endblock %}">
+    <div id="wrap">
+        <div class="{% block headercontainer %}container{% endblock %} header">
+            <div class="header-brand {% block container_header_ex %}{% endblock %}">
+                <a class="brand-logo" href="/">
+                {% block branding %}
+                <img class="img-responsive" src="{{STATIC_URL}}img/fp_header_logo.png" alt="Footprints" />
+                {% endblock %}
+                </a>
+                <ul class="nav navbar-nav user-tools">
+                    <li><a href="/help/" title="Footprints Help and Tutorial">Help</a></li>
+                    {% if request.user.is_anonymous %}
+                    <li><a href="/accounts/login/?next=/" title="Log in" id="login-link"><span class="glyphicon glyphicon-user"></span> Log In</a></li>
+                    {% else %}
+                    <li>
+                        <form action="{% url 'logout' %}" method="post">
+                            {% csrf_token %}
+                            <button type="submit" class="btn-link logout-button" title="Log out">
+                                <span class="glyphicon glyphicon-user"></span> Log Out
+                            </button>
+                        </form>
+                    </li>
+                    {% endif %}
+                </ul>
+            </div>
+            <!-- New navbar -->
+            <nav class="navbar navbar-default navbar-fp-top">
+              <div class="container">
+                <div class="navbar-header">
+                  <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="glyphicon glyphicon-align-center"></span> Menu <span class="caret"></span>
+                  </button>
+                </div>
+                <div id="navbar" class="navbar-collapse collapse">
+                  <ul class="nav navbar-nav">
+                    <li><a href="/about/">About</a></li>
+
+                    {% flag "enable_search" %}
+                    <li><a href="/search/">Search</a></li>
+                    {% endflag %}
+
+                    <li><a href="/pathmapper/">Pathmapper</a></li>
+
+                    <li><a href="http://edblogs.columbia.edu/footprints/" target="_blank">Blog</a></li>
+
+                    <li><a href="/teaching/">Teaching</a></li>
+
+                    {% if can_create %}
+                    <li><a href="/footprint/create/">Create</a></li>
+                    {% endif %}
+
+                    {% if can_import or can_moderate %}
+                    <li class="dropdown">
+                      <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Manage <span class="caret"></span></a>
+                      <ul class="dropdown-menu">
+                        {% if can_import %}
+                        <li><a href="/batch/">Batch Import</a></li>
+                        {% endif %}
+                        {% if request.user.is_staff and can_moderate %}
+                        <li><a href="/admin/auth/user/">Manage Users</a></li>
+                        {% endif %}
+                        {% if can_moderate %}
+                        <li><a href="/moderate/">Moderate Footprints</a></li>
+                        {% endif %}
+                      </ul>
+                    </li>
+                    {% endif %}
+                  </ul>
+                </div><!--/.nav-collapse -->
+              </div>
+            </nav>
+        </div><!-- Header -->
+
+        {% block outercontainer %}
+        <div class="{% block contentcontainer %}container{% endblock %} container-pl" id="outer-container">
+            <div class="content">
+                {% block primarynav %}{% endblock %}
+                {% block pagemode %}{% endblock %}
+                <div class="row">
+                  <div class="col-md-12 page">
+                     {% block content %}
+                     {% endblock %}
+                     {% block content-nav %}
+                     {% endblock %}
+                  </div>
+               </div> <!-- /.row -->
+            </div> <!-- /.content -->
+        </div> <!-- /.container-pl -->
+        {% endblock %}
+
+        <div class="clearfooter"></div>
+    </div>   <!-- /#wrap -->
+
+    {% block footer %}
+    <div class="{% block footercontainer %}container{% endblock %} foot">
+    <footer class="footer">
+        <ul class="footer-navigation">
+            <li><a href="/credits/">Credits</a></li>
+            <li><a href="/credits/contributors/">Contributors</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/faq/">FAQ</a></li>
+            <li><a href="/glossary/">Glossary</a></li>
+            {% if user.has_usable_password %}
+            <li><a href="/accounts/password_change/">Password</a></li>
+            {% endif %}
+            <li class="fp_socialmedia"><a href="https://www.facebook.com/footprintsHeb/" target="_blank" title="Footprints on Facebook"><img src="{{STATIC_URL}}img/footer_fb_logo.png" target="_blank" alt="Footprints on Facebook"></a></li>
+            <li class="fp_socialmedia"><a href="https://twitter.com/Footprints_Heb" target="_blank" title="Footprints on Twitter"><img src="{{STATIC_URL}}img/footer_twitter_logo.png" target="_blank" alt="Footprints on Twitter"></a></li>
+        </ul>
+
+        <div class="footer-branding">
+            <p class="description1">Footprints grew out of the Scholars Working Group on the Jewish Book at the Center for Jewish History and was developed as a collaboration of educators and researchers from the following institutions:</p>
+            <div class="institutions-research clearfix">
+                <div class="footer-line1">
+                <div class="logos-ir"><a href="http://www.jtsa.edu/"><img src="{{STATIC_URL}}img/fp_jts_logo.png" target="_blank" alt="Jewish Theological Seminary"></a></div>
+                <div class="logos-ir"><a href="http://library.columbia.edu"><img src="{{STATIC_URL}}img/fp_cul_logo.png" target="_blank" alt="Columbia University Libraries"></a></div>
+                </div>
+                <div class="footer-line2">
+                <div class="logos-ir"><a href="http://www.pitt.edu/"><img src="{{STATIC_URL}}img/fp_pitt2_logo.png" target="_blank" alt="University of Pittsburgh"></a></div>
+                <div class="logos-ir"><a href="http://www.stonybrook.edu/"><img src="{{STATIC_URL}}img/fp_stonybrook_logo.png" target="_blank" alt="Stony Brook University"></a></div>
+                </div>
+            </div>
+
+            <p class="description2">This project was made possible by generous support from:</p>
+            <ul class="footer-logos footer-line3">
+            <li><a href="http://www.cjh.org"><img src="{{STATIC_URL}}img/fp_cjh_logo.png" target="_blank" alt="Center for Jewish History"></a></li>
+            <li><a href="http://ctl.columbia.edu"><img src="{{STATIC_URL}}img/fp_ctl_logo.png" target="_blank" alt="Columbia University's Center for Teaching and Learning"></a></li>
+            </ul>
+        </div>
+    </footer>
+    </div>
+    {% endblock %}
+
+    <script src="{{STATIC_URL}}js/underscore-min.js"
+            crossorigin="anonymous"></script>
+    <script src="{{STATIC_URL}}js/backbone-min.js"
+            crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/js/bootstrap.min.js" integrity="sha384-aJ21OjlMXNL5UyIl/XNwTMqvzeRMZH2w8c5cRVpzpU8Y5bApTppSuUkhZXN0VxHd" crossorigin="anonymous"></script>
+
+    <script>
+        const Footprints = {
+            staticUrl: '{{STATIC_URL}}',
+            debug: {% if debug %}'true'{% else %}'false'{% endif %},
+            baseUrl: '//{{ request.get_host }}/',
+            geonamesKey: '{{settings.GEONAMES_KEY}}',
+            tileServer: {
+                attribution: '{{settings.TILE_SERVER_ATTRIBUTION|safe}}',
+                url: '{{settings.TILE_SERVER_URL}}'
+            }
+        };
+
+        jQuery(document).ready(function() {
+           // setup some ajax progress indicator
+           jQuery("html").bind("ajaxStart", function(){
+              jQuery(this).addClass("busy");
+           }).bind("ajaxStop", function() {
+              jQuery(this).removeClass("busy");
+           });
+
+           jQuery('a[href="#"]').click(function(e) {
+               e.preventDefault ? e.preventDefault() : e.returnValue = false;
+           });
+        });
+    </script>
+
+    {% block js %}{% endblock %}
+
+    {% if STAGING_ENV %}
+        <div class="alert alert-danger alert-dismissable" style="position: fixed; bottom: 0px;">
+        <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+        <h4>Warning: Staging Site</h4>
+        <p>You are viewing a staging version of this site, not the production site.</p>
+        <p>This site was last updated on: <b>{{STAGING_DEPLOY_TIME}}</b></p>
+        </div>
+    {% endif %}
+
+    {% if request.user.is_impersonate %}
+    <div class="alert alert-danger alert-dismissable" style="position: fixed; left: 0px; top: 75px">
+    <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+    You are impersonating.<br />
+    <a class="btn" href="{% url 'impersonate-stop' %}">stop</a>
+    </div>
+    {% endif %}
+    </body>
+
+</html>

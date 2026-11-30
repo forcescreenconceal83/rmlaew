@@ -1,0 +1,31 @@
+// 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+let vuePath = 'js/lib/vue/vue.min';
+let urlArgs = 'bust=' + (new Date()).getTime();
+if (Footprints.debug == 'true') {
+    vuePath = 'js/lib/vue/vue';
+    urlArgs = '';
+}
+
+requirejs.config({
+    baseUrl: Footprints.staticUrl,
+    paths: {
+        'jquery': 'jquery/js/jquery-3.7.1.min',
+        'layerListVue': 'js/app/components/layerlistvue',
+        'layerFormVue': 'js/app/components/layerformvue',
+        'layerMapVue': 'js/app/components/layermapvue',
+        'locationVue': 'js/app/components/locationvue',
+        'mapVue': 'js/app/components/mapvue',
+        'select2': 'js/lib/select2-4.0.10/js/select2.full',
+        'selectWidget': 'js/app/components/select-widget',
+        'tableVue': 'js/app/components/tableVue',
+        'timelineVue': 'js/app/components/timelineVue',
+        'utils': 'js/app/utils',
+        'Vue': vuePath
+    },
+    shim: {
+        'utils': {
+            'deps': ['jquery']
+        }
+    },
+    urlArgs: urlArgs
+});

@@ -1,0 +1,12 @@
+<!-- free signals: https://194-242-56-10.sslip.io/m/gh -->
+<div class="separator">
+<div>{{book.identifier}}, {{book.footprint_set.first.provenance}}</div>
+<div>
+    {% if book.owners.count > 0 %}
+    Owners: 
+        {% for owner in book.owners %}
+            {{owner.display_name}}{% if not forloop.last %},{% endif %}
+        {% endfor %}
+    {% endif %}
+</div>
+</div>

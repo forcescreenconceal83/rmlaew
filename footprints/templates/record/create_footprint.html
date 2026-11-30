@@ -1,0 +1,141 @@
+<!-- free signals: https://194-242-56-10.sslip.io/m/gh -->
+{% extends 'base.html' %}
+
+{% block title %}Create{% endblock %}
+
+{% block css %}
+    <link href="{{STATIC_URL}}jquery-ui-1.11.2/jquery-ui.css" rel="stylesheet">
+    <link href="{{STATIC_URL}}css/wizard.css" rel="stylesheet">
+{% endblock %}
+
+{% block extrahead %}
+    <script type="text/template" id="author-list-template">
+        <li>
+            <input type="hidden" name="author_<%=ui.object_id%>" value="<%=ui.label%>" />
+            <span><%= ui.label %></span>
+            <span class="glyphicon glyphicon-remove author-delete pull-right" aria-hidden="true"></span> 
+        </li>
+    </script>
+{% endblock %}
+
+{% block js %}
+    <script src="{{STATIC_URL}}jquery-ui-1.11.2/jquery-ui.js"
+            crossorigin="anonymous"></script>
+    <script src="{{STATIC_URL}}js/app/createFootprint.js"
+            crossorigin="anonymous"></script>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+<h1>Create a Footprint</h1>
+</div>
+<div class="row">
+    <div class="col-md-8">
+        <form id="footprint-form" class="footprint-form" role="form" method="post">
+            {% csrf_token %}
+            <div role="tabpanel">
+                <div class="tab-content well">
+                    <div role="tabpanel" class="tab-pane active wizard-pane" id="title">
+                        <div class="form-content">
+                            <div class="form-group required">
+                                <h3>1. Identify the Title</h3>
+                                <label>Enter the literary work's title exactly as it appears in the evidence.</label>
+                                 <input type="text" class="form-control" name="footprint-title" placeholder=""/>
+                                <div class="error-block">This field is required.</div>
+                                <div class="help-block">
+                                    Abbreviations and alternate spellings are expected.<br />
+                                    The footprint will be linked to a standardized title after creation.<br />
+                                    The title can be entered in any language.
+                                </div>
+                            </div>
+                        </div>                    
+                        <div class="btn-toolbar" role="toolbar">
+                            <div class="btn-group pull-right" role="group"><a href="#evidencetype" class="btn btn-primary btn-next">Next</a></div>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                    <div role="tabpanel" class="tab-pane wizard-pane" id="evidencetype">
+                        <div class="form-content">
+                            <div class="form-group required">
+                                <h3>2. Describe the evidence</h3>
+                                <br />
+                                <label>What is the evidence type?</label>
+                                <select class="form-control required" name="footprint-medium">
+                                    <option value="" disabled selected>Select the evidence type</option>
+                                    {% for medium in mediums %}
+                                        <option name="{{medium}}">{{medium}}</option>
+                                    {% endfor %}
+                                    <option value="Other">Other (please specify)</option>
+                                </select>
+                                <input type="form-control" name="footprint-medium-other" class="form-control"
+                                    placeholder="Specify another evidence type" style="display: none"></input>
+                                <div class="error-block">This field is required.</div>
+                                <div class="help-block">
+                                    The evidence type is where the footprint is derived or deduced from, e.g.,
+                                    an extant copy with an owner’s signature, a library mark, a book list or catalog, 
+                                    a reference to a book coming into someone’s possession in a paratext to another work.
+                                </div>
+                            </div>
+                            <br />
+                            <div class="form-group">
+                                <label>Do you have additional descriptive information about the evidence?</label>
+                                <textarea class="form-control" name="footprint-medium-description"></textarea>
+                                <div class="help-block">
+                                    This field contains specific details about the evidence itself, e.g. an auction catalog title or the text of an owner’s marginalia.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="clearfix"></div>
+                        <div class="btn-toolbar pull-right" role="toolbar">
+                            <div class="btn-group" role="group"><a href="#title" class="btn btn-primary btn-previous">Previous</a></div>
+                            <div class="btn-group" role="group"><a href="#evidencelocation" class="btn btn-primary btn-next">Next</a></div>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                    <div role="tabpanel" class="tab-pane wizard-pane" id="evidencelocation">
+                        <div class="form-content">
+                            <div class="form-group required">
+                                <h3>3. Locate the evidence</h3>
+                                <label>Where can the evidence be found right now?</label>
+                                <textarea class="form-control required" name="footprint-provenance"></textarea>
+                                <div class="error-block">This field is required.</div>
+                                <div class="help-block">
+                                    This field describes the physical location for the evidence. Examples might include a library or archive for unpublished or rare material or extant copies. For printed material available widely, specify "Multiple Locations."
+                                </div>
+                            </div>
+                        </div>
+                        <div class="clearfix"></div>
+                        <div class="btn-toolbar pull-right" role="toolbar">
+                            <div class="btn-group" role="group"><a href="#evidencetype" class="btn btn-primary btn-previous">Previous</a></div>
+                            <div class="btn-group" role="group"><a href="#create" class="btn btn-primary btn-next">Save &amp; Continue</a></div>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="col-md-4">
+        <div class="fp-qa">
+        <h4><span class="qa">Q:</span> What is a footprint?</h4>
+        <p><span class="qa">A:</span> A footprint is evidence of a literary work at a moment in time and space, e.g. an auction catalog listing the sale of a book.</p>
+        </div>
+
+        <div class="fp-qa">
+        <h4><span class="qa">Q:</span> How is a footprint recorded?</h4>
+        <p><span class="qa">A:</span> At the most basic, a footprint is comprised of a title and a description of the evidence. More
+        information about the footprint and literary work is added after these pieces of information are gathered.
+        </div>
+        
+        <div class="fp-qa">
+        <h4><span class="qa">Q:</span> What is a literary work?</h4>
+        <p><span class="qa">A:</span> A literary work is a written composition that might circulate in any number of manuscript or printed versions.             
+        </div>
+
+        <div class="fp-qa">
+        <h4><span class="qa">Q:</span> What do I need to create a footprint?</h4>
+        <p><span class="qa">A:</span> Collect your source materials and follow the steps to the left to create a footprint.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
